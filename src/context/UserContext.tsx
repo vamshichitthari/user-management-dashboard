@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, useReducer, ReactNode, useCallback } from 'react';
 import { User } from '@/types/user';
 
 interface UserState {
@@ -61,7 +61,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export function UserProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(userReducer, initialState);
 
-  const fetchUsers = async () => {
+  const fetchUsers = useCallback(async () => {
     dispatch({ type: 'FETCH_USERS_START' });
     try {
       const response = await fetch('https://jsonplaceholder.typicode.com/users');
@@ -93,7 +93,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         payload: error instanceof Error ? error.message : 'Unknown error' 
       });
     }
-  };
+  }, []);
 
   const addUser = (user: User) => {
     dispatch({ type: 'ADD_USER', payload: user });
