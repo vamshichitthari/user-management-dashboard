@@ -62,37 +62,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(userReducer, initialState);
 
   const fetchUsers = useCallback(async () => {
-    dispatch({ type: 'FETCH_USERS_START' });
-    try {
-      const response = await fetch('https://jsonplaceholder.typicode.com/users');
-      if (!response.ok) throw new Error('Failed to fetch users');
-      const usersData = await response.json();
-      
-      // Transform the API data to match our User interface
-      const transformedUsers: User[] = usersData.map((user: any) => ({
-        id: user.id.toString(),
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        company: user.company.name,
-        address: {
-          street: user.address.street,
-          city: user.address.city,
-          zipcode: user.address.zipcode,
-          geo: {
-            lat: user.address.geo.lat,
-            lng: user.address.geo.lng,
-          },
-        },
-      }));
-      
-      dispatch({ type: 'FETCH_USERS_SUCCESS', payload: transformedUsers });
-    } catch (error) {
-      dispatch({ 
-        type: 'FETCH_USERS_ERROR', 
-        payload: error instanceof Error ? error.message : 'Unknown error' 
-      });
-    }
+    dispatch({ type: 'FETCH_USERS_SUCCESS', payload: [] });
   }, []);
 
   const addUser = (user: User) => {

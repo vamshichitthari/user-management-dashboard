@@ -93,7 +93,6 @@ export function UserDetails() {
 
       <main className="container mx-auto px-6 py-8">
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Contact Information */}
           <Card className="shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -130,7 +129,6 @@ export function UserDetails() {
             </CardContent>
           </Card>
 
-          {/* Address Information */}
           <Card className="shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -171,7 +169,6 @@ export function UserDetails() {
           </Card>
         </div>
 
-        {/* User Profile Summary */}
         <Card className="mt-6 shadow-card">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

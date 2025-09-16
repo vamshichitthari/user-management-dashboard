@@ -62,7 +62,7 @@ export function CreateUser() {
 
     const newUser: User = {
       ...formData,
-      id: Date.now().toString(), // Simple ID generation for demo
+      id: Date.now().toString(),
     };
 
     addUser(newUser);
@@ -95,7 +95,6 @@ export function CreateUser() {
       }));
     }
 
-    // Clear error when user starts typing
     if (errors[nested || field]) {
       setErrors(prev => ({
         ...prev,
@@ -126,7 +125,6 @@ export function CreateUser() {
       <main className="container mx-auto px-6 py-8">
         <div className="max-w-2xl mx-auto">
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Personal Information */}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle>Personal Information</CardTitle>
@@ -198,7 +196,6 @@ export function CreateUser() {
               </CardContent>
             </Card>
 
-            {/* Address Information */}
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle>Address Information</CardTitle>
@@ -277,7 +274,6 @@ export function CreateUser() {
               </CardContent>
             </Card>
 
-            {/* Form Actions */}
             <div className="flex gap-4 justify-end">
               <Link to="/">
                 <Button variant="outline">Cancel</Button>
