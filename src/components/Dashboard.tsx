@@ -13,8 +13,9 @@ export function Dashboard() {
   const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
 
   useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+    // No need to fetch users since we're managing them client-side
+    setFilteredUsers(state.users);
+  }, []);
 
   useEffect(() => {
     if (searchTerm.trim() === '') {

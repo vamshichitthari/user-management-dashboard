@@ -62,7 +62,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(userReducer, initialState);
 
   const fetchUsers = useCallback(async () => {
-    dispatch({ type: 'FETCH_USERS_SUCCESS', payload: [] });
+    // Since we're managing users client-side, no need to reset them
+    // Users will persist until manually deleted
   }, []);
 
   const addUser = (user: User) => {
