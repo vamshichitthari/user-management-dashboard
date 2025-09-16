@@ -80,7 +80,7 @@ export function CreateUser() {
   ) => {
     const value = e.target.value;
     
-    if (nested) {
+    if (field === 'address' && nested) {
       setFormData(prev => ({
         ...prev,
         address: {
@@ -88,18 +88,25 @@ export function CreateUser() {
           [nested]: value,
         },
       }));
+      
+      if (errors[nested]) {
+        setErrors(prev => ({
+          ...prev,
+          [nested]: '',
+        }));
+      }
     } else {
       setFormData(prev => ({
         ...prev,
         [field]: value,
       }));
-    }
-
-    if (errors[nested || field]) {
-      setErrors(prev => ({
-        ...prev,
-        [nested || field]: '',
-      }));
+      
+      if (errors[field]) {
+        setErrors(prev => ({
+          ...prev,
+          [field]: '',
+        }));
+      }
     }
   };
 
@@ -135,6 +142,7 @@ export function CreateUser() {
                     <Label htmlFor="name">Full Name *</Label>
                     <Input
                       id="name"
+                      name="name"
                       type="text"
                       value={formData.name}
                       onChange={(e) => handleInputChange(e, 'name')}
@@ -253,9 +261,21 @@ export function CreateUser() {
                     <Label htmlFor="lat">Latitude (optional)</Label>
                     <Input
                       id="lat"
+                      name="lat"
                       type="text"
                       value={formData.address.geo.lat}
-                      onChange={(e) => handleInputChange(e, 'geo', 'lat')}
+                      onChange={(e) => {
+                        setFormData(prev => ({
+                          ...prev,
+                          address: {
+                            ...prev.address,
+                            geo: {
+                              ...prev.address.geo,
+                              lat: e.target.value
+                            }
+                          }
+                        }));
+                      }}
                       placeholder="Enter latitude"
                     />
                   </div>
@@ -264,9 +284,21 @@ export function CreateUser() {
                     <Label htmlFor="lng">Longitude (optional)</Label>
                     <Input
                       id="lng"
+                      name="lng"
                       type="text"
                       value={formData.address.geo.lng}
-                      onChange={(e) => handleInputChange(e, 'geo', 'lng')}
+                      onChange={(e) => {
+                        setFormData(prev => ({
+                          ...prev,
+                          address: {
+                            ...prev.address,
+                            geo: {
+                              ...prev.address.geo,
+                              lng: e.target.value
+                            }
+                          }
+                        }));
+                      }}
                       placeholder="Enter longitude"
                     />
                   </div>
